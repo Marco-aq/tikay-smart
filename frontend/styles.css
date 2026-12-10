@@ -66,6 +66,10 @@ p { margin-bottom: 10px; color: #4B2619; }
   border: 1px solid #DC683E;
   width: 100%;
 }
+input { width: 100%; padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 10px; font-size: 1rem; background: #FEFDF9; color: #4B2619; }
+.business-result { margin-top: 18px; color: #4B2619; }
+.business-result ul { margin: 6px 0 12px 20px; }
+.business-result h3 { margin-top: 14px; }
 .btn-mic {
   background: #E4A66F;
   color: #4B2619;
