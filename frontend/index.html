@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#7C3AED">
+<title>TIKAY Smart — Tu anuncio listo</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- Pantalla 0: Inicio -->
+<section id="screen-home" class="screen active">
+  <div class="card">
+    <h1>TIKAY Smart</h1>
+    <p>Crea tu anuncio para WhatsApp y Facebook. Solo fotos tuyas y tus respuestas.</p>
+
+    <div class="field">
+      <label>Idioma del anuncio</label>
+      <select id="lang-select">
+        <option value="es">Español</option>
+        <option value="en">English</option>
+      </select>
+    </div>
+
+    <button id="btn-start" class="btn-primary">Crear mi anuncio</button>
+  </div>
+</section>
+
+<!-- Pantalla 1: Fotos -->
+<section id="screen-photos" class="screen">
+  <div class="card">
+    <h2>📸 Tus fotos</h2>
+    <p class="hint">Sube de 1 a 3 fotos del producto. Buena luz, producto al centro.</p>
+
+    <div class="field">
+      <label>Categoría</label>
+      <select id="cat-select">
+        <option value="artesania">Artesanía</option>
+        <option value="tejido">Tejido</option>
+        <option value="alimento">Alimento</option>
+      </select>
+    </div>
+
+    <div class="photo-picker">
+      <button id="btn-camera" class="btn-outline">📷 Tomar foto</button>
+      <input type="file" id="file-input" accept="image/*" multiple hidden>
+      <button id="btn-gallery" class="btn-outline">🖼️ Galería</button>
+    </div>
+
+    <div id="photo-list" class="photo-list"></div>
+    <p id="photo-count" class="hint">0 fotos seleccionadas</p>
+
+    <div class="actions">
+      <button id="btn-photos-back" class="btn-outline">Atrás</button>
+      <button id="btn-photos-next" class="btn-primary" disabled>Siguiente</button>
+    </div>
+  </div>
+</section>
+
+<!-- Pantalla 2: Preguntas guiadas -->
+<section id="screen-questions" class="screen">
+  <div class="card">
+    <div class="progress">
+      <span id="progress-text">Pregunta <span id="progress-num">1</span> de 6</span>
+      <div class="bar"><div id="progress-fill" style="width:0%"></div></div>
+    </div>
+
+    <h2 id="question-title">¿Qué vendes?</h2>
+    <p id="question-sub" class="hint">Ejemplo: Chalina de alpaca, queso, tejido...</p>
+
+    <div class="voice-row">
+      <button id="btn-mic" class="btn-mic">🎤 Hablar</button>
+      <span id="voice-status" class="voice-status"></span>
+    </div>
+
+    <textarea id="answer-input" rows="2" placeholder="Escribe tu respuesta aquí..."></textarea>
+
+    <div class="actions">
+      <button id="btn-q-back" class="btn-outline">Atrás</button>
+      <button id="btn-q-next" class="btn-primary" disabled>Siguiente</button>
+    </div>
+  </div>
+</section>
+
+<!-- Pantalla 3: Generando -->
+<section id="screen-generating" class="screen">
+  <div class="card">
+    <div class="loader"></div>
+    <h2 id="gen-title">Preparando tu anuncio...</h2>
+    <p class="hint">Esto puede tomar unos segundos.</p>
+  </div>
+</section>
+
+<!-- Pantalla 4: Resultado -->
+<section id="screen-result" class="screen">
+  <div class="card">
+    <h2>🎉 Tu anuncio está listo</h2>
+
+    <div class="result-image-wrap">
+      <img id="result-img" alt="Anuncio">
+      <button id="btn-download-img" class="btn-small">⬇️ Descargar imagen</button>
+    </div>
+
+    <div class="copy-block">
+      <h3>Título</h3>
+      <div class="text-with-copy">
+        <span id="copy-title"></span>
+        <button class="btn-copy" data-target="title">Copiar</button>
+      </div>
+    </div>
+
+    <div class="copy-block">
+      <h3>Descripción</h3>
+      <div class="text-with-copy">
+        <span id="copy-desc"></span>
+        <button class="btn-copy" data-target="desc">Copiar</button>
+      </div>
+    </div>
+
+    <div class="copy-block">
+      <h3>Hashtags</h3>
+      <div class="text-with-copy">
+        <span id="copy-hashtags"></span>
+        <button class="btn-copy" data-target="hashtags">Copiar</button>
+      </div>
+    </div>
+
+    <div class="copy-block">
+      <h3>Llamada a la acción</h3>
+      <div class="text-with-copy">
+        <span id="copy-cta"></span>
+        <button class="btn-copy" data-target="cta">Copiar</button>
+      </div>
+    </div>
+
+    <div class="copy-block">
+      <h3>Precio</h3>
+      <div class="text-with-copy">
+        <span id="copy-price"></span>
+        <button class="btn-copy" data-target="price">Copiar</button>
+      </div>
+    </div>
+
+    <div class="copy-block">
+      <h3>Versión WhatsApp</h3>
+      <div class="text-with-copy">
+        <span id="copy-wa"></span>
+        <button class="btn-copy" data-target="wa">Copiar</button>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button id="btn-share" class="btn-primary">📤 Compartir</button>
+      <button id="btn-copy-all" class="btn-outline">📋 Copiar todo</button>
+      <button id="btn-new" class="btn-outline">🔄 Otro anuncio</button>
+    </div>
+
+    <p id="share-hint" class="hint"></p>
+  </div>
+</section>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
