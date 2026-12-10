@@ -1,6 +1,6 @@
 /* TIKAY Smart — Generación de copy mediante API (con fallback local) */
 
-const API_BASE = "http://localhost:8000"; // Cambiar si desplegas en otro host
+const API_BASE = "https://tikay-smart-api-uv8p.onrender.com";
 
 export async function generateCopy(payload) {
   try {
@@ -23,7 +23,7 @@ function localFallbackCopy(p) {
   const price = p.price || "";
   const contact = p.contact_delivery || "";
 
-  if (lang === "es") {
+  if (lang === "es" || lang === "qu") {
     return {
       title: `${product} hecho con cariño 🌿`,
       description: `Conoce ${product}, un producto hecho en Cusco con dedicación y tradición.`,
@@ -41,4 +41,10 @@ function localFallbackCopy(p) {
     price_display: price ? `Price: ${price}` : "Contact for price",
     whatsapp_text: `Hi! I'm interested in ${product}. ${contact}`.trim(),
   };
+}
+
+export async function analyzeBusiness(payload) {
+  const res = await fetch(`${API_BASE}/api/analyze-business`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  return res.json();
 }
