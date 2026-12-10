@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<meta name="theme-color" content="#7C3AED">
+<meta name="theme-color" content="#DC683E">
 <title>TIKAY Smart — Tu anuncio listo</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="styles.css">
@@ -20,11 +20,28 @@
       <label>Idioma del anuncio</label>
       <select id="lang-select">
         <option value="es">Español</option>
+        <option value="qu">Quechua (beta)</option>
         <option value="en">English</option>
       </select>
     </div>
 
     <button id="btn-start" class="btn-primary">Crear mi anuncio</button>
+    <button id="btn-business" class="btn-outline">Analizar mi negocio</button>
+  </div>
+</section>
+
+<section id="screen-business" class="screen">
+  <div class="card">
+    <h2>Rimay Vende</h2>
+    <p class="hint">Inteligencia comercial para mujeres emprendedoras de Cusco.</p>
+    <div class="field"><label>Producto</label><input id="business-product" placeholder="Ej. queso andino"></div>
+    <div class="field"><label>Categoría</label><select id="business-category"><option value="alimento">Alimento</option><option value="tejido">Tejido</option><option value="artesania">Artesanía</option></select></div>
+    <div class="field"><label>Precio por unidad (S/)</label><input id="business-price" type="number" min="0" step="0.01"></div>
+    <div class="field"><label>Costo por unidad (S/)</label><input id="business-cost" type="number" min="0" step="0.01"></div>
+    <div class="field"><label>Ventas mensuales</label><input id="business-sales" type="number" min="0"></div>
+    <div class="field"><label>Madurez del negocio</label><select id="business-stage"><option value="iniciando">Estoy empezando</option><option value="creciendo">Estoy creciendo</option><option value="consolidado">Ya estoy consolidada</option></select></div>
+    <div class="actions"><button id="btn-business-back" class="btn-outline">Atrás</button><button id="btn-business-run" class="btn-primary">Ver diagnóstico</button></div>
+    <div id="business-result" class="business-result"></div>
   </div>
 </section>
 
