@@ -3,7 +3,7 @@
 import { state, QUESTIONS, currentQuestion, allCoreAnswered, addPhoto, removePhoto, setLanguage, setCategory } from "./state.js";
 import { startListening, stopListening, isListening, isVoiceSupported } from "./voice.js";
 import { composeImage, downloadImage } from "./image.js";
-import { generateCopy } from "./copy.js";
+import { generateCopy, analyzeBusiness } from "./copy.js";
 import { shareAnnouncement, openWhatsApp } from "./share.js";
 
 const BACKEND_URL = "http://localhost:8000";
@@ -18,6 +18,7 @@ export function initUI() {
   bindPhotos();
   bindQuestions();
   bindResult();
+  bindBusiness();
 }
 
 function bindHome() {
@@ -25,6 +26,26 @@ function bindHome() {
   const langSel = document.getElementById("lang-select");
   langSel.addEventListener("change", (e) => setLanguage(e.target.value));
   btnStart.addEventListener("click", () => showScreen("screen-photos"));
+  document.getElementById("btn-business").addEventListener("click", () => showScreen("screen-business"));
+}
+
+function bindBusiness() {
+  document.getElementById("btn-business-back").addEventListener("click", () => showScreen("screen-home"));
+  document.getElementById("btn-business-run").addEventListener("click", async () => {
+    const resultEl = document.getElementById("business-result");
+    resultEl.textContent = "Analizando...";
+    try {
+      const data = await analyzeBusiness({
+        product: document.getElementById("business-product").value,
+        category: document.getElementById("business-category").value,
+        price: Number(document.getElementById("business-price").value || 0),
+        unit_cost: Number(document.getElementById("business-cost").value || 0),
+        monthly_sales: Number(document.getElementById("business-sales").value || 0),
+        business_stage: document.getElementById("business-stage").value,
+      });
+      resultEl.innerHTML = `<h3>Diagnóstico</h3><p><strong>Margen:</strong> ${data.gross_margin}% · <strong>Ganancia mensual:</strong> S/ ${data.monthly_profit}</p><h3>Clientes potenciales</h3><ul>${data.customer_segments.map(x => `<li>${x}</li>`).join("")}</ul><h3>Canales recomendados</h3><ul>${data.recommended_channels.map(x => `<li>${x}</li>`).join("")}</ul><h3>Recomendaciones</h3><ul>${data.recommendations.map(x => `<li>${x}</li>`).join("")}</ul><p class="hint">Catálogo/QR: ${data.qr_text}</p>`;
+    } catch (error) { resultEl.textContent = "No se pudo conectar con el backend. Intenta nuevamente."; }
+  });
 }
 
 function bindPhotos() {
