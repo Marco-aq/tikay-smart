@@ -14,6 +14,8 @@ let resultTitle, resultDesc, resultHashtags, resultCta, resultPrice, resultWa;
 let resultImg, downloadImgBtn;
 
 export function initUI() {
+  document.getElementById("btn-open-app").addEventListener("click", () => showScreen("screen-home"));
+  document.getElementById("btn-hero-start").addEventListener("click", () => showScreen("screen-home"));
   bindHome();
   bindPhotos();
   bindQuestions();
@@ -301,6 +303,7 @@ ${c.whatsapp_text}
 }
 
 export function showScreen(id) {
+  document.getElementById("landing").classList.remove("active");
   document.querySelectorAll(".screen").forEach((s) => s.classList.remove("active"));
   document.getElementById(id).classList.add("active");
   if (id === "screen-questions") renderQuestion(getCurrentQuestionIndex());
